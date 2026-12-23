@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Hôtels — Miami Neon Edition</title>
+  <meta name="description" content="Application web interactive e-Hôtels — Recherche, Réservation, Dashboard Employé, Gestion CRUD et Vues temps réel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Animated Synthwave / Miami Neon Background -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-purple" aria-hidden="true"></div>
+  <div class="ambient-glow glow-magenta" aria-hidden="true"></div>
+  <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <!-- Top Header / Navigation -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#search" class="brand" data-nav="search">
+          <div class="brand-logo" aria-hidden="true">
+            <span class="brand-sun"></span>
+            <span class="brand-letter">e</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">e-Hôtels</span>
+            <span class="brand-tag">MIAMI NIGHTS</span>
+          </div>
+        </a>
+
+        <nav class="nav-tabs" role="tablist" aria-label="Navigation principale">
+          <button class="nav-tab active" role="tab" aria-selected="true" data-nav="search">
+            <span class="nav-icon" data-icon="search"></span>
+            <span class="nav-label">Recherche</span>
+          </button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-nav="employee">
+            <span class="nav-icon" data-icon="briefcase"></span>
+            <span class="nav-label">Employé</span>
+            <span class="nav-badge" id="badge-active-res">0</span>
+          </button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-nav="crud">
+            <span class="nav-icon" data-icon="database"></span>
+            <span class="nav-label">Gestion</span>
+          </button>
+          <button class="nav-tab" role="tab" aria-selected="false" data-nav="analytics">
+            <span class="nav-icon" data-icon="barChart"></span>
+            <span class="nav-label">Vues live</span>
+          </button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btn-unit-toggle" title="Basculer m² / pi²">
+            <span id="unit-label">m²</span>
+          </button>
+          <button class="icon-btn danger-hover" id="btn-reset-data" title="Réinitialiser les données de démonstration">
+            <span data-icon="refresh"></span>
+          </button>
+          <button class="mobile-menu-btn" id="btn-mobile-menu" aria-label="Ouvrir le menu">
+            <span data-icon="menu"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Nav Drawer -->
+      <div class="mobile-nav" id="mobile-nav">
+        <button class="mobile-nav-item active" data-nav="search">
+          <span data-icon="search"></span> Recherche &amp; Réservation
+        </button>
+        <button class="mobile-nav-item" data-nav="employee">
+          <span data-icon="briefcase"></span> Dashboard Employé
+        </button>
+        <button class="mobile-nav-item" data-nav="crud">
+          <span data-icon="database"></span> Gestion CRUD
+        </button>
+        <button class="mobile-nav-item" data-nav="analytics">
+          <span data-icon="barChart"></span> Vues temps réel
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Views -->
+    <main class="main-content" id="main-content">
+      <!-- Views are rendered dynamically into these sections -->
+      <section id="view-search" class="view active" role="tabpanel" aria-label="Recherche et Réservation"></section>
+      <section id="view-employee" class="view" role="tabpanel" aria-label="Dashboard Employé"></section>
+      <section id="view-crud" class="view" role="tabpanel" aria-label="Gestion CRUD"></section>
+      <section id="view-analytics" class="view" role="tabpanel" aria-label="Vues en temps réel"></section>
+    </main>
+
+    <!-- Minimal Neon Status Footer -->
+    <footer class="app-footer">
+      <div class="footer-inner">
+        <div class="footer-status">
+          <span class="pulse-dot"></span>
+          <span>Synchronisation temps réel active</span>
+          <span class="footer-sep">•</span>
+          <span id="footer-stats">—</span>
+        </div>
+        <div class="footer-brand">e-Hôtels • Persisté localement (localStorage)</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Portal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="modal-title">Titre</h2>
+          <p class="modal-subtitle" id="modal-subtitle"></p>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Fermer">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Classic scripts for zero-CORS compatibility (works on file:// and http://) -->
+  <script src="js/icons.js"></script>
+  <script src="js/seed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/bg.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
